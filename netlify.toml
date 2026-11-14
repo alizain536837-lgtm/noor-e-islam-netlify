@@ -1,0 +1,46 @@
+# NOOR E ISLAM — ONE Netlify site.
+#
+# Islamic Super App (Vite SPA, client/dist) AND the backend API (single
+# Netlify Function wrapping the Express app) AND the PostgreSQL database
+# (Neon, connected by DATABASE_URL).
+#
+# IMPORTANT: this project CANNOT be deployed by drag-and-drop of the ZIP.
+# A static Drop deploy has no build step and no functions runtime, so
+# /api/* would return 404 and no content would load. Deploy it as a
+# Git-connected site (push this folder to a GitHub repo, then import it in
+# Netlify) or with the Netlify CLI (`netlify deploy --build`). The build
+# below runs the migrations and the seed, so the app works right after
+# the first deploy.
+
+[build]
+  # DATABASE_URL must be set as a Netlify environment variable (build scope)
+  # BEFORE the first deploy, otherwise `drizzle-kit migrate` fails.
+  # Migrations + seed run at build time. The seed is idempotent and never
+  # overwrites owner data, so redeploys are safe.
+  command = "npm install && npx drizzle-kit generate && npx drizzle-kit migrate && npm run seed && npm run build"
+  functions = "netlify/functions"
+  publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Every /api/* call is served by the single Express-backed function.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# /health is also served by the same function.
+[[redirects]]
+  from = "/health"
+  to = "/.netlify/functions/api/health"
+  status = 200
+
+# SPA fallback — MUST come last, so /api/* and /health match first.
+# (The app is a single-page app; /admin is a client-side view, not a
+# separate page — the fallback serves index.html for it.)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false

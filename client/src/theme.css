@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+/* Noor e Islam — deep emerald + luxury gold.
+   The app defaults to the dark emerald theme; [data-theme="light"] on the
+   root element switches to the parchment light theme. */
+:root {
+  color-scheme: dark;
+  --bg: #071f18;
+  --bg-grad: radial-gradient(1200px 600px at 80% -10%, #0e4d36 0%, #071f18 55%);
+  --surface: #0c2b20;
+  --surface-2: #103527;
+  --text: #f3ecd9;
+  --dim: #9db8a6;
+  --border: #1d4a37;
+  --accent: #c9a227;
+  --accent-bright: #e7c65a;
+  --accent-ink: #241a02;
+  --emerald: #0b3d2e;
+  --danger: #e07856;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f2e4;
+  --bg-grad: radial-gradient(1200px 600px at 80% -10%, #fdf8ec 0%, #f7f2e4 60%);
+  --surface: #fffdf6;
+  --surface-2: #f1ead3;
+  --text: #17352a;
+  --dim: #5f7268;
+  --border: #ddd2ae;
+  --accent: #a8831c;
+  --accent-bright: #c9a227;
+  --accent-ink: #fffbe9;
+  --emerald: #0b3d2e;
+  --danger: #b4441f;
+}
+
+.font-arabic {
+  font-family: "Scheherazade New", "Amiri", serif;
+}
+.font-display {
+  font-family: "Amiri", Georgia, serif;
+}
+
+/* Subtle eight-point-star geometric pattern for hero surfaces. */
+.geo-pattern {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(201, 162, 39, 0.16) 1.5px, transparent 1.6px),
+    radial-gradient(circle at 0 0, rgba(201, 162, 39, 0.1) 1.5px, transparent 1.6px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.gold-ring {
+  background: conic-gradient(var(--accent) var(--pct, 0%), rgba(201, 162, 39, 0.18) 0);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  input[type="checkbox"], input[type="radio"] {
+    min-height: 1.25rem;
+    min-width: 1.25rem;
+  }
+}
+
+/* --- App shell layout (adapted from the space SDK's styles.css) ---
+   The app renders inside a fixed full-viewport scroll container, with the
+   inner .hatch-space-root carrying the safe-area bottom padding. */
+html,
+[data-generated-space-root] {
+  height: 100%;
+  min-height: 100%;
+}
+
+[data-generated-space-root] {
+  inset: 0;
+  overflow: auto;
+  position: fixed;
+  scrollbar-width: none;
+}
+
+[data-generated-space-root]::-webkit-scrollbar {
+  display: none;
+}
+
+.hatch-space-root[data-hatch-space-root] {
+  --hatch-space-bottom-padding: calc(
+    var(--bottom-padding, 0px) + env(safe-area-inset-bottom, 0px)
+  );
+  box-sizing: border-box;
+  min-height: calc(
+    100% + var(--header-height, 0px) + var(--hatch-space-bottom-padding)
+  );
+  min-height: calc(
+    100dvh + var(--header-height, 0px) + var(--hatch-space-bottom-padding)
+  );
+  padding-top: var(--header-height, 0px);
+  padding-bottom: var(--hatch-space-bottom-padding);
+  background: var(--bg, #071f18);
+  color: var(--text, #f3ecd9);
+}

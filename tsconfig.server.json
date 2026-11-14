@@ -1,0 +1,1 @@
+{"compilerOptions":{"esModuleInterop":true,"forceConsistentCasingInFileNames":true,"lib":["ES2022"],"module":"commonjs","moduleResolution":"node","outDir":"dist-server","resolveJsonModule":true,"rootDir":".","skipLibCheck":true,"strict":true,"target":"ES2022"},"include":["server/src/**/*","netlify/functions/**/*"]}
