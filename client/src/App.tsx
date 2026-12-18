@@ -55,13 +55,13 @@ const MORE_ITEMS: { view: View; icon: string; label: string }[] = [
   { view: "stories", icon: "📚", label: "stories" },
   { view: "bookmarks", icon: "★", label: "bookmarks" },
   { view: "settings", icon: "⚙", label: "settings" },
-  { view: "admin", icon: "🛡", label: "admin" },
 ];
 
 export function App() {
   const queryClient = useQueryClient();
   const [nav, setNav] = useState<NavState>({ view: "home" });
   const [moreOpen, setMoreOpen] = useState(false);
+  const logoTapsRef = useRef<number[]>([]);
 
   // Preferences and bookmarks are cached on the device: with no connection
   // the app still opens with the last saved copy instead of an error screen.
@@ -137,6 +137,20 @@ export function App() {
     setNav(n);
     setMoreOpen(false);
     window.scrollTo({ top: 0 });
+  };
+
+  // Header logo: a single tap goes home. Five rapid taps within
+  // 2 seconds open the Admin Panel sign-in (no visible entry for it).
+  const onLogoTap = () => {
+    const now = Date.now();
+    const taps = [...logoTapsRef.current.filter((t) => now - t < 2000), now];
+    if (taps.length >= 5) {
+      logoTapsRef.current = [];
+      go({ view: "admin" });
+      return;
+    }
+    logoTapsRef.current = taps;
+    go({ view: "home" });
   };
 
   // Prayer reminder: while the app is open and the preference is on, fire a
@@ -243,7 +257,7 @@ export function App() {
           {/* Header */}
           <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 pt-safe backdrop-blur">
             <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2">
-              <button type="button" onClick={() => go({ view: "home" })} className="flex items-center gap-2" aria-label="Noor e Islam — home">
+              <button type="button" onClick={onLogoTap} className="flex items-center gap-2" aria-label="Noor e Islam — home">
                 <CrescentMark />
                 <span className="text-start">
                   {pubSettings.data?.appName ? (
